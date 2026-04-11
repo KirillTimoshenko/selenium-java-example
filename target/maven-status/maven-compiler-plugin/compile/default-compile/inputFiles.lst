@@ -1,7 +1,7 @@
-/home/mcosta/saucedemo-automation-pack/selenium-java/src/main/java/utils/DriverFactory.java
-/home/mcosta/saucedemo-automation-pack/selenium-java/src/main/java/pages/BasePage.java
-/home/mcosta/saucedemo-automation-pack/selenium-java/src/main/java/pages/CartPage.java
-/home/mcosta/saucedemo-automation-pack/selenium-java/src/main/java/pages/LoginPage.java
-/home/mcosta/saucedemo-automation-pack/selenium-java/src/main/java/utils/Config.java
-/home/mcosta/saucedemo-automation-pack/selenium-java/src/main/java/pages/ProductsPage.java
-/home/mcosta/saucedemo-automation-pack/selenium-java/src/main/java/pages/CheckoutPage.java
+/home/mcosta/selenium-java-example/src/main/java/pages/BasePage.java
+/home/mcosta/selenium-java-example/src/main/java/pages/ProductsPage.java
+/home/mcosta/selenium-java-example/src/main/java/pages/CheckoutPage.java
+/home/mcosta/selenium-java-example/src/main/java/pages/CartPage.java
+/home/mcosta/selenium-java-example/src/main/java/pages/LoginPage.java
+/home/mcosta/selenium-java-example/src/main/java/utils/DriverFactory.java
+/home/mcosta/selenium-java-example/src/main/java/utils/Config.java

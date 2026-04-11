@@ -1,8 +1,8 @@
-/home/mcosta/saucedemo-automation-pack/selenium-java/src/test/java/tests/LoginTests.java
-/home/mcosta/saucedemo-automation-pack/selenium-java/src/test/java/tests/BaseUiTest.java
-/home/mcosta/saucedemo-automation-pack/selenium-java/src/test/java/methods/AuthMethods.java
-/home/mcosta/saucedemo-automation-pack/selenium-java/src/test/java/methods/CartMethods.java
-/home/mcosta/saucedemo-automation-pack/selenium-java/src/test/java/contexts/UiContext.java
-/home/mcosta/saucedemo-automation-pack/selenium-java/src/test/java/tests/CheckoutTests.java
-/home/mcosta/saucedemo-automation-pack/selenium-java/src/test/java/methods/CheckoutMethods.java
-/home/mcosta/saucedemo-automation-pack/selenium-java/src/test/java/methods/InventoryMethods.java
+/home/mcosta/selenium-java-example/src/test/java/methods/CheckoutMethods.java
+/home/mcosta/selenium-java-example/src/test/java/contexts/UiContext.java
+/home/mcosta/selenium-java-example/src/test/java/tests/LoginTests.java
+/home/mcosta/selenium-java-example/src/test/java/methods/AuthMethods.java
+/home/mcosta/selenium-java-example/src/test/java/methods/CartMethods.java
+/home/mcosta/selenium-java-example/src/test/java/tests/BaseUiTest.java
+/home/mcosta/selenium-java-example/src/test/java/methods/InventoryMethods.java
+/home/mcosta/selenium-java-example/src/test/java/tests/CheckoutTests.java

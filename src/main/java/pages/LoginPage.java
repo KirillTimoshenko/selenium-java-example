@@ -1,7 +1,9 @@
 package pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import utils.Config;
 
 public class LoginPage extends BasePage {
@@ -19,5 +21,12 @@ public class LoginPage extends BasePage {
         loginAs(username, password); return new ProductsPage(driver);
     }
     public String getError() { return text(error); }
-    public boolean isLoaded() { return isPresent(user) && isPresent(pass) && isPresent(login); }
+    public boolean isLoaded() {
+        try {
+            wait.until(ExpectedConditions.presenceOfElementLocated(login));
+            return isPresent(user) && isPresent(pass);
+        } catch (TimeoutException e) {
+            return false;
+        }
+    }
 }

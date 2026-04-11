@@ -1,0 +1,7 @@
+pages/CartPage.class
+pages/CheckoutPage.class
+pages/BasePage.class
+pages/LoginPage.class
+pages/ProductsPage.class
+utils/DriverFactory.class
+utils/Config.class

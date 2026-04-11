@@ -3,7 +3,6 @@ package methods;
 import contexts.UiContext;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class InventoryMethods {
@@ -37,6 +36,6 @@ public class InventoryMethods {
     }
 
     public void assertCartBadgeCleared(UiContext context) {
-        assertFalse(context.productsPage().hasCartBadge());
+        assertTrue(context.productsPage().cartBadgeAbsent());
     }
 }

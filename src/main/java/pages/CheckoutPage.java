@@ -2,6 +2,7 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class CheckoutPage extends BasePage {
     private final By title = By.cssSelector("span.title");
@@ -18,13 +19,25 @@ public class CheckoutPage extends BasePage {
 
     public CheckoutPage(WebDriver driver) { super(driver); }
     public String title() { return text(title); }
-    public CheckoutPage fillCustomer(String f, String l, String z) { type(first,f); type(last,l); type(zip,z); click(cont); return this; }
+    public CheckoutPage fillCustomer(String f, String l, String z) {
+        type(first, f);
+        waitForValue(first, f);
+        type(last, l);
+        waitForValue(last, l);
+        type(zip, z);
+        waitForValue(zip, z);
+        clickAndWait(cont, ExpectedConditions.urlContains("checkout-step-two"));
+        return this;
+    }
     public int itemCount() { return driver.findElements(items).size(); }
     public boolean containsItem(String itemName) {
         return !driver.findElements(By.xpath("//div[@class='inventory_item_name' and normalize-space()='" + itemName + "']")).isEmpty();
     }
     public String totalText() { return text(total); }
-    public CheckoutPage finish() { click(finish); return this; }
+    public CheckoutPage finish() {
+        clickAndWait(finish, ExpectedConditions.urlContains("checkout-complete"));
+        return this;
+    }
     public String successText() { return text(done); }
     public boolean completionTextVisible() { return isPresent(doneText); }
     public boolean backHomeVisible() { return isPresent(backHome); }

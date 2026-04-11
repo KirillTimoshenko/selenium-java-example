@@ -2,6 +2,7 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 
 public class ProductsPage extends BasePage {
@@ -13,6 +14,7 @@ public class ProductsPage extends BasePage {
     private final By priceFirst = By.cssSelector(".inventory_item_price");
     private final By cartBadge = By.cssSelector(".shopping_cart_badge");
     private final By menu = By.id("react-burger-menu-btn");
+    private final By closeMenu = By.id("react-burger-cross-btn");
     private final By reset = By.id("reset_sidebar_link");
     private final By logout = By.id("logout_sidebar_link");
 
@@ -20,14 +22,30 @@ public class ProductsPage extends BasePage {
     public String getTitle() { return text(title); }
     public ProductsPage addBackpack() { click(firstItemAdd); return this; }
     public ProductsPage addBikeLight() { click(bikeLightAdd); return this; }
-    public CartPage openCart() { click(cart); return new CartPage(driver); }
+    public CartPage openCart() {
+        clickAndWait(cart, ExpectedConditions.urlContains("cart"));
+        return new CartPage(driver);
+    }
     public ProductsPage sortLowToHigh() {
         new Select(wait.until(driver -> driver.findElement(sort))).selectByValue("lohi");
         return this;
     }
     public String firstVisiblePrice() { return text(priceFirst); }
     public boolean hasCartBadge() { return isPresent(cartBadge); }
+    public boolean cartBadgeAbsent() { return waitForAbsent(cartBadge); }
     public String cartBadgeText() { return text(cartBadge); }
-    public ProductsPage resetAppState() { click(menu); click(reset); return this; }
-    public LoginPage logout() { click(menu); click(logout); return new LoginPage(driver); }
+    public ProductsPage resetAppState() {
+        clickAndWait(menu, ExpectedConditions.visibilityOfElementLocated(reset));
+        jsClick(reset);
+        wait.until(ExpectedConditions.numberOfElementsToBe(cartBadge, 0));
+        if (isPresent(closeMenu)) {
+            clickWithJsFallback(closeMenu);
+        }
+        return this;
+    }
+    public LoginPage logout() {
+        clickWithJsFallback(menu);
+        clickAndWait(logout, ExpectedConditions.not(ExpectedConditions.urlContains("inventory")));
+        return new LoginPage(driver);
+    }
 }
