@@ -11,6 +11,8 @@ public class ProductsPage extends BasePage {
     private final By sort = By.cssSelector("select[data-test='product-sort-container']");
     private final By firstItemAdd = By.id("add-to-cart-sauce-labs-backpack");
     private final By bikeLightAdd = By.id("add-to-cart-sauce-labs-bike-light");
+    private final By firstItemRemove = By.id("remove-sauce-labs-backpack");
+    private final By bikeLightRemove = By.id("remove-sauce-labs-bike-light");
     private final By priceFirst = By.cssSelector(".inventory_item_price");
     private final By cartBadge = By.cssSelector(".shopping_cart_badge");
     private final By menu = By.id("react-burger-menu-btn");
@@ -20,8 +22,14 @@ public class ProductsPage extends BasePage {
 
     public ProductsPage(WebDriver driver) { super(driver); }
     public String getTitle() { return text(title); }
-    public ProductsPage addBackpack() { click(firstItemAdd); return this; }
-    public ProductsPage addBikeLight() { click(bikeLightAdd); return this; }
+    public ProductsPage addBackpack() {
+        clickAndWait(firstItemAdd, ExpectedConditions.visibilityOfElementLocated(firstItemRemove));
+        return this;
+    }
+    public ProductsPage addBikeLight() {
+        clickAndWait(bikeLightAdd, ExpectedConditions.visibilityOfElementLocated(bikeLightRemove));
+        return this;
+    }
     public CartPage openCart() {
         clickAndWait(cart, ExpectedConditions.urlContains("cart"));
         return new CartPage(driver);
@@ -44,7 +52,7 @@ public class ProductsPage extends BasePage {
         return this;
     }
     public LoginPage logout() {
-        clickWithJsFallback(menu);
+        clickAndWait(menu, ExpectedConditions.visibilityOfElementLocated(logout));
         clickAndWait(logout, ExpectedConditions.not(ExpectedConditions.urlContains("inventory")));
         return new LoginPage(driver);
     }

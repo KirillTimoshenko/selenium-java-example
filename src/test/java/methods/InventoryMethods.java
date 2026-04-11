@@ -31,7 +31,6 @@ public class InventoryMethods {
     }
 
     public void assertCartBadge(UiContext context, String count) {
-        assertTrue(context.productsPage().hasCartBadge());
         assertEquals(count, context.productsPage().cartBadgeText());
     }
 
