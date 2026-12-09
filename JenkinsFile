@@ -14,7 +14,7 @@ pipeline {
             steps {
                 echo "Testing.."
                 bat '''
-                mvn test
+                mvn clean test
                 '''
             }
         }
