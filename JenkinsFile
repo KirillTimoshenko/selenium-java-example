@@ -34,6 +34,19 @@ pipeline {
                 jdk: '',
                 results: [[path: 'target/allure-results']]
             ])
+            emailext(
+                to: 'team@example.com',
+                subject: "[${currentBuild.currentResult}] ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                mimeType: 'text/html',
+                body: """
+                    <h3>Результат: ${currentBuild.currentResult}</h3>
+                    <p>Задача: ${env.JOB_NAME}</p>
+                    <p>Сборка: #${env.BUILD_NUMBER}</p>
+                    <p><a href="${env.BUILD_URL}">Открыть сборку</a></p>
+                    <p><a href="${env.BUILD_URL}allure">Allure-отчёт</a></p>
+                """,
+                attachLog: true
+            )
         }
     }
 }
