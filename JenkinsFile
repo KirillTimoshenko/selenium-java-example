@@ -1,0 +1,30 @@
+pipeline {
+    agent any
+    triggers { cron('H/30 * * * *') }
+    stages {
+        stage('Build') {
+            steps {
+                echo "Building.."
+                sh '''
+                bat "doing build stuff.."
+                '''
+            }
+        }
+        stage('Test') {
+            steps {
+                echo "Testing.."
+                sh '''
+                bat "doing test stuff.."
+                '''
+            }
+        }
+        stage('Deliver') {
+            steps {
+                echo 'Deliver....'
+                sh '''
+                bat "doing delivery stuff.."
+                '''
+            }
+        }
+    }
+}
