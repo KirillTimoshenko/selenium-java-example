@@ -35,7 +35,7 @@ pipeline {
                 results: [[path: 'target/allure-results']]
             ])
             emailext(
-                to: 'team@example.com',
+                to: 'k2.timoshenko@a1qa.com',
                 subject: "[${currentBuild.currentResult}] ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                 mimeType: 'text/html',
                 body: """
